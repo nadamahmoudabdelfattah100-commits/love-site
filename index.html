@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أم وعد.. سنة جديدة وحبنا أكبر ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@1&family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fffcfc;
+            --text: #333;
+            --accent: #9d2d44;
+            --gold: #d4af37;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        #gate {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: 1s ease-in-out;
+            text-align: center;
+        }
+
+        .gate-content { padding: 20px; }
+        h1, h2 { font-family: 'Amiri', serif; color: var(--accent); }
+        
+        input {
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 30px;
+            margin: 15px 0;
+            width: 260px;
+            text-align: center;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        section {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .active { display: flex; animation: fadeIn 1.5s forwards; }
+
+        .letter-card {
+            background: white;
+            padding: 40px;
+            border-radius: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--accent);
+            width: 100%;
+        }
+
+        p { font-size: 1.2rem; line-height: 2; color: #444; }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            padding: 15px 45px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(157, 45, 68, 0.2);
+        }
+
+        .new-year-msg {
+            text-align: right;
+            white-space: pre-line;
+            font-size: 1.15rem;
+            color: #333;
+            border-right: 4px solid var(--gold);
+            padding-right: 20px;
+            margin: 20px 0;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .heart {
+            position: fixed;
+            color: var(--accent);
+            z-index: 999;
+            animation: moveUp 4s linear forwards;
+        }
+        @keyframes moveUp { from { transform: translateY(100vh); opacity: 1; } to { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://dl.nghmaty.com/s4/49kz21wf.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="gate">
+        <div class="gate-content">
+            <h2>وحشتيني يا أم وعد.. 😉</h2>
+            <p>قبل ما تدخلي.. فاكرة التاريخ اللي جمعنا؟</p>
+            <input type="text" id="dateIn" placeholder="يوم / شهر / سنة">
+            <br>
+            <button class="btn" onclick="openGate()">افتحي قلبي يا ستي</button>
+            <p id="msg" style="margin-top:15px; font-size:0.9rem; color:#b5b5b5;"></p>
+        </div>
+    </div>
+
+    <main id="content-main" style="display:none;">
+        
+        <section id="step1" class="active">
+            <div class="letter-card">
+                <h2>أنا غلطان.. وبرسمي! 😔</h2>
+                <p id="type1"></p>
+                <button class="btn" onclick="showNext(1, 2)">لسه الكلام مخلصش..</button>
+            </div>
+        </section>
+
+        <section id="step2">
+            <div class="letter-card">
+                <h2>بصي بقا يا ستي.. 🤨</h2>
+                <p>أنا عارف إنك دلوقت بتقولي في سرك "هو فاكر بكلمتين هيثبتني؟".. بصراحة اه أنا بحاول أثبتك بجد 😂. <br><br> الغيرة دي مرض والله، وأنا بتلبس أول ما بحس إن حد باصص لك يمين ولا شمال.. ببقى عايز أتحول لـ "هالك" وأكسر الدنيا، بس للأسف الدنيا اللي اتكسرت كانت خاطرك أنتي.. وحقك عليا في دي يا ستي.</p>
+                <button class="btn" onclick="showNext(2, 3)">كملي يا نكدية قلبي.. 😂</button>
+            </div>
+        </section>
+
+        <section id="step3">
+            <div class="letter-card" style="border-top-color: var(--gold);">
+                <h2 style="color: var(--gold);">عارف اني مش كتبتلك كل اللي جوايا امبارح بس سايب كل اللي ورايا وبعملك اللي انتي شايفاه ده سماح المره دي بقا يا ماما 🥺 </h2>
+                <div class="new-year-msg">
+                    بصي يا أمّ وعد 🤍
+                    كل سنة وإنتي أقرب واحدة لقلبي، وكل سنة وإحنا مع بعض يا نور عيني 🥺❤️
+                    سنة عدّت… كان فيها الحلو وكان فيها اللي وجّع شوية 🌦️
+                    بس الحمد لله عدّت 🤲
+                    وصدقيني مهما حصل مش هيفضل في الذاكرة غير التفاصيل اللي ضحكنا فيها من قلبنا 😂💖.
+                    داخلين على سنة جديدة ✨، وأنا داخلها بنفس الدعوة اللي بكررها دايمًا: إن كل حاجة تبقى أهدى، وأحلى، وأسهل… 🕊️
+                    وطول ما إنتي معايا، أنا مطمّن ❤️
+                    مهما اختلفنا، ومهما اتخانقنا 👊، في بينا أيام ما تتنسيش 📸، ضحك، أمان، هزار، شقاوة… ونكد برضه شوية 😅
+                    بس نكدك ده له طعم تاني 😋.
+                    أنا بحمد ربنا من قلبي إنه رزقني بيكي 🤲❤️، إنتي مش بس حبيبتي، إنتي صاحبتي، وسندي، وضهري 🛡️، والشخص اللي بيوّحشني حتى وهو قدامي 🥺.
+                    إنتي مثال لحاجات حلوة كتير في حياتي: الطيبة، والجدعنة، والضحكة اللي بتهوّن 😊، والقلب الأبيض اللي مهما الدنيا حاولت تغيّره… فضل زي ما هو 🤍✨.
+                    كل سنة وإحنا مع بعض على الحلوة والمرة 🤝، وكل سنة وإنتي سبب قوتي 💪، وكل سنة وأنا حاسس إن ربنا بيحبني عشان إنتي في حياتي 🥺❤️.
+                    أتمنى السنة دي تكون أخف على قلبك 🌸، وتقربي من أحلامك خطوة خطوة 🚀، وربنا يبعد عنك أي حزن أو تعب 🤲، ويحفظك دايمًا ويطمن قلبي عليكي 🛡️💖.
+                    كل سنة وإنتي فرحانة 🥳، كل سنة وإنتي بخير 🕯️، كل سنة وإنتي معايا 💞، وكل سنة والضحكة دي منوّرة وشك أكتر وأكتر ❤️.
+                    مهما حاولت أوصفك مش هديكي حقك 💎، بس اللي متأكد منه إنك نعمة كبيرة في حياتي 🤲، وربنا ما يحرمنيش منك أبدًا يا كوتا 🤍✨.
+                    بحبك… ❤️🔥
+                    وإن شاء الله السنة الجاية تبقى أحلى وإحنا سوا 🫶❤️
+                </div>
+                <button class="btn" onclick="showNext(3, 4)">آخر حاجة بقا.. 🥺</button>
+            </div>
+        </section>
+
+        <section id="step4">
+            <div class="letter-card">
+                <h2>صافي يا لبن؟ 🥺</h2>
+                <p id="typeFinal"></p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn" onclick="celebrate()">سامحتك يا مجنون ❤️</button>
+                    <button class="btn" style="background:#eee; color:#666;" onclick="alert('هاجي اعضك ها😂')">لسه هفكر!</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const correctDate = "01/04/2023"; // عدله هنا
+        let attempts = 0;
+
+        function openGate() {
+            const input = document.getElementById('dateIn').value;
+            const audio = document.getElementById('bgMusic');
+            if (input === correctDate || attempts >= 1) {
+                audio.play();
+                document.getElementById('gate').style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById('gate').style.display = "none";
+                    document.getElementById('content-main').style.display = "block";
+                    startTyping1();
+                }, 1000);
+            } else {
+                attempts++;
+                document.getElementById('msg').innerText = "ركزي يا أم وعد التاريخ غلط 😂";
+            }
+        }
+
+        function startTyping1() {
+            const text = `أنا بكتبلك الكلام ده وأنا ندمان بجد.. الغيرة عمت عيني وخلتني أتعامل بأسلوب ميرضيش ربنا مع أكتر حد حنين عليا. أنا عارف إني غلطت في حقك، وعارف إن الاعتذار مش كفاية، بس والله قلبي واجعني على زعلك.. حقك عليا يا أم لسان طويل 😂.`;
+            typeEffect('type1', text);
+        }
+
+        function showNext(current, next) {
+            document.getElementById('step' + current).classList.remove('active');
+            document.getElementById('step' + next).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            if(next === 4) {
+                const final = `ممكن ننسى اللي فات ونبدأ صفحة جديدة؟ أنا بوعدك هحاول أتحكم في "الهبل" اللي عندي ده 😂، عشان مش عايز أشوف دموعك أبداً.. أنتي أهم حاجة في حياتي يا كوتا.`;
+                typeEffect('typeFinal', final);
+            }
+        }
+
+        function typeEffect(id, text) {
+            let i = 0;
+            const target = document.getElementById(id);
+            target.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        function celebrate() {
+            alert('أيوة كدة يا شيخة.. نورتي قلبي تاني! 😂❤️');
+            for(let i=0; i<40; i++) { setTimeout(createHeart, i * 150); }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        document.getElementById('dateIn').addEventListener('input', function (e) {
+            let v = this.value.replace(/\D/g, '').slice(0, 8);
+            if (v.length >= 5) v = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4,8);
+            else if (v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2,4);
+            this.value = v;
+        });
+    </script>
+</body>
+</html>
